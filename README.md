@@ -11,7 +11,7 @@ person, and the tool reviews documents, never people.
 ## Architecture
 
 ```
-![alt text](image.png)
+![alt text](images\RAG Architecture Diagram.png)
 ```
 
 ## What changed from the public "doc Q&A" version, and why
