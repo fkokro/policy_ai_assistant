@@ -13,18 +13,6 @@ person, and the tool reviews documents, never people.
 ![Architecture Image](images/Architecture.png)
 
 
-## What changed from the public "doc Q&A" version, and why
-
-| Concern | Public demo | Internal version |
-|---|---|---|
-| Data privacy | Text sent to a cloud API | Local LLM (Ollama) + local embeddings: proprietary text never leaves the machine/server |
-| Document structure | Blind 800-character windows | Split by section headings; each chunk knows its section, file and category |
-| Legal text | Treated like any text | Tagged 🔒; the LLM may only reference it by placeholder, code inserts the exact wording; 🔒 sections can't be AI-rewritten |
-| Trust in output | Citations | Citations **plus** quote verification: every quoted requirement must exist word-for-word in the source |
-| Decisions | n/a | Advisory only; named human approval; changes saved as new versions, originals never overwritten |
-| Accountability | none | Append-only audit log (who, when, what, which model, which sources) |
-| Evaluation | Retrieval hit@k | Labelled alignment test set: recall on real problems prioritised (a missed conflict is the costly error) |
-
 ## Setup (Git Bash, Windows)
 
 ```bash
