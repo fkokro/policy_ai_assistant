@@ -10,7 +10,7 @@ person, and the tool reviews documents, never people.
 
 ## Architecture
 
-![RAG Architecture](images/RAG Architecture Diagram.png)
+![Architecture Image](images/Architecture.png)
 
 
 ## What changed from the public "doc Q&A" version, and why
