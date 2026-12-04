@@ -1,0 +1,7 @@
+sentence-transformers>=3.0   # local embeddings on PyTorch: document text never leaves the machine
+pypdf>=4.0                   # read PDFs
+python-docx>=1.1             # read Word documents
+numpy>=1.26
+streamlit>=1.35              # internal web UI
+python-dotenv>=1.0           # settings and keys from .env
+google-genai>=1.0            # optional: only if LLM_PROVIDER=gemini (sample data only)

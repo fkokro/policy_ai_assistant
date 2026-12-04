@@ -1,0 +1,14 @@
+.env
+.venv/
+.*_venv/
+__pycache__/
+*.pyc
+index/
+audit/
+versions/
+# Real company documents must never be committed. Only the fictional samples are allowed.
+docs/**/*
+!docs/legal/employment_legal_requirements.md
+!docs/models/management_model_2024.md
+!docs/current/team_management_handbook.md
+!docs/*/

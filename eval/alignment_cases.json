@@ -1,0 +1,11 @@
+{
+  "document": "docs/current/team_management_handbook.md",
+  "cases": [
+    {"heading_contains": "Team Meetings", "expected": "Aligned"},
+    {"heading_contains": "Performance", "expected": "Conflict"},
+    {"heading_contains": "Remote", "expected": "Conflict"},
+    {"heading_contains": "Records", "expected": "Conflict"},
+    {"heading_contains": "Onboarding", "expected": "Aligned"},
+    {"heading_contains": "Concerns", "expected": "Aligned"}
+  ]
+}
