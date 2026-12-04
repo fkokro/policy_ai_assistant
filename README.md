@@ -11,19 +11,7 @@ person, and the tool reviews documents, never people.
 ## Architecture
 
 ```
-docs/legal    (binding, 🔒)  ┐
-docs/models   (past models)  ├─ ingest.py: read PDF/Word/MD → split by HEADINGS → tag category + 🔒
-docs/current  (under review) ┘            → local embeddings (MiniLM) → index/ (on this machine only)
-                                                   │
-                              retriever.py: semantic search with category filters
-                                                   │
-      ┌──────────────────────┬─────────────────────┴───────────────┬───────────────────────┐
-  1. Ask (pipeline.py)   2. Check (compliance.py)           3. Draft (drafting.py)     4. Audit (audit.py)
-  cited answers           per-section status + exact        LLM drafts in past-model  every ask/check/
-                          quotes, verified against source    style; legal text inserted draft/approval logged
-                                                             VERBATIM by code; re-checked;
-                                                             human approval → versions/
-                                         llm.py: Ollama (private, default) or Gemini (samples only)
+![alt text](image.png)
 ```
 
 ## What changed from the public "doc Q&A" version, and why
