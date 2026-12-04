@@ -36,14 +36,24 @@ def _ollama(prompt, system, temperature, json_mode) -> str:
     return data["message"]["content"].strip()
 
 
+_gemini_client = None
+
+
+def _get_gemini_client():
+    global _gemini_client
+    if _gemini_client is None:
+        from google import genai
+        key = os.getenv("GEMINI_API_KEY")
+        if not key:
+            raise RuntimeError("Set GEMINI_API_KEY in .env, or use LLM_PROVIDER=ollama")
+        _gemini_client = genai.Client(api_key=key)
+    return _gemini_client
+
+
 def _gemini(prompt, system, temperature, json_mode) -> str:
-    from google import genai
     from google.genai import types
 
-    key = os.getenv("GEMINI_API_KEY")
-    if not key:
-        raise RuntimeError("Set GEMINI_API_KEY in .env, or use LLM_PROVIDER=ollama")
-    response = genai.Client(api_key=key).models.generate_content(
+    response = _get_gemini_client().models.generate_content(
         model=GEMINI_MODEL, contents=prompt,
         config=types.GenerateContentConfig(system_instruction=system or None, temperature=temperature,
                                            response_mime_type="application/json" if json_mode else None))
