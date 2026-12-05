@@ -1,9 +1,20 @@
 # Management Policy Assistant (private RAG for internal analysts)
 
-An internal tool that lets analysts **ask** questions about management documents, **check** whether a
-current document aligns with legal requirements and approved past management models, and **draft
-updates** that keep legal text word-for-word. Every action is logged. Nothing is approved without a named
-person, and the tool reviews documents, never people.
+The Business Problem
+
+Organizations maintain management models, HR policies, job aids, procedural guidance, and legal employment requirements. Analysts are responsible for updating and creating new management documents while ensuring they remain aligned with legal obligations and previously approved organizational standards. As the document repository grows, manually finding relevant requirements and verifying compliance becomes time-consuming and error-prone.
+
+Instead of searching through:
+* PTO policies
+* Vacation policies
+* Code of conduct
+* Attendance policies
+* Job aids
+* Management model templates
+* Legal requirements
+
+an analyst can query the knowledge base.
+
 
 > The documents in `docs/` are **fictional samples** (Acme Corp) so the project can be shared publicly.
 > Real company documents go in the same folders and are blocked from Git by `.gitignore`.
